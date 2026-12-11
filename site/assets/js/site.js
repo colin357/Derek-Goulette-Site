@@ -10,6 +10,11 @@ const SITE = {
   // a "not connected yet" notice instead of pretending to send.
   formEndpoint: "",
   instagramUrl: "https://www.instagram.com/derekgoulette",
+  // JSON feed of Derek's latest Instagram posts for the homepage preview grid.
+  // Create a free feed at behold.so (Derek logs in with Instagram once), then
+  // paste its JSON feed URL here, e.g. "https://feeds.behold.so/XXXXXXXX".
+  // Leave empty to show branded placeholder tiles that link to his profile.
+  instagramFeed: "",
   nmlsUrl: "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/325427",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=115+Fairchild+Street+Suite+310+Daniel+Island+SC+29492",
   phone: "949-280-8044",
@@ -32,6 +37,33 @@ const SITE = {
     if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
   });
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  /* ---------- Instagram preview grid ---------- */
+  const igGrid = $("[data-ig-feed]");
+  if (igGrid && SITE.instagramFeed) {
+    fetch(SITE.instagramFeed)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        const posts = (Array.isArray(data) ? data : data.posts || []).slice(0, 6);
+        if (!posts.length) return;
+        const vid = '<svg class="ig-vid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+        igGrid.replaceChildren(...posts.map((p) => {
+          const src = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl || p.mediaUrl;
+          const cap = (p.prunedCaption || p.caption || "Instagram post").slice(0, 120);
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = p.permalink || SITE.instagramUrl;
+          a.target = "_blank"; a.rel = "noopener";
+          const img = new Image();
+          img.src = src; img.alt = cap; img.loading = "lazy"; img.decoding = "async";
+          a.append(img);
+          if (p.mediaType === "VIDEO") a.insertAdjacentHTML("beforeend", vid);
+          li.append(a);
+          return li;
+        }));
+      })
+      .catch(() => {}); // keep the placeholder tiles if the feed is unavailable
+  }
 
   /* ---------- Mobile nav ---------- */
   const btn = $(".menu-btn"), panel = $("#mobile-nav");

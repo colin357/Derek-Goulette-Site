@@ -1,15 +1,15 @@
 /* Derek Goulette — "Campaign" design system
-   Raspberry from Derek's windowpane jacket on a light ground with navy bands, condensed uppercase display type,
+   Blue (#004a99) accent on a light ground with navy bands, condensed uppercase display type,
    hairline rules and sharp corners. Windowpane grid lines are the signature detail. */
 :root{
-  /* Palette: Raspberry Light. Every color on the site comes from these tokens.
+  /* Palette: Blue Light (#004a99). Every color on the site comes from these tokens.
      Swap the values here to re-color the whole site (more options in concepts/palettes). */
   --bg:#f6f4f1; --bg-2:#eeebe6; --bg-3:#e4e0d9; --bg-rgb:246 244 241;            /* main (light) surfaces */
   --fg:#0f1429; --fg-rgb:15 20 41; --mist:#454b63; --mist-2:#6c7187;            /* text on main surfaces */
-  --accent:#a8214b; --accent-2:#a8214b; --accent-deep:#8e1b3f;                    /* raspberry */
-  --accent-rgb:168 33 75; --accent-2-rgb:168 33 75;
-  --on-accent:#fff;                                                               /* text on raspberry */
-  --accent-paper:#ec7d9c;                                                         /* raspberry on navy bands */
+  --accent:#004a99; --accent-2:#004a99; --accent-deep:#003a7a;                    /* blue */
+  --accent-rgb:0 74 153; --accent-2-rgb:0 74 153;
+  --on-accent:#fff;                                                               /* text on blue */
+  --accent-paper:#7fb2ec;                                                         /* blue on navy bands */
   --paper:#0f1429; --paper-2:#161c38;                                             /* contrast bands (navy) */
   --ink:#f6f4f1; --ink-rgb:246 244 241; --ink-mute:#c3c9d8; --ink-soft:#949bb2;  /* text on navy bands */
   --card:#fff; --card-ink:#0f1429; --card-mute:#454b63; --card-soft:#6c7187;     /* white cards (Instagram) */
@@ -360,8 +360,7 @@ tbody tr:hover{background:rgb(var(--accent-rgb) / .05)}
 .ig-copy h2{font-size:clamp(28px,7vw,110px);font-size:min(110px,14cqi)}
 .ig-copy h2 .r{white-space:nowrap}
 .ig-card{display:grid;gap:22px;background:var(--card);color:var(--card-ink);padding:32px;text-decoration:none;box-shadow:18px 18px 0 var(--accent);transition:transform .3s ease,box-shadow .3s ease}
-.ig-card:hover{transform:translate(-4px,-4px);box-shadow:22px 22px 0 var(--accent-2)}
-.ig-top{display:flex;align-items:center;gap:16px}
+.ig-top{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit}
 .ig-ring{width:76px;height:76px;flex:none;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--accent),var(--accent-2),color-mix(in srgb,var(--accent-2) 40%,#fff),var(--accent))}
 .ig-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 18%;border:3px solid #fff}
 .ig-id{display:grid;gap:2px;min-width:0}
@@ -370,7 +369,16 @@ tbody tr:hover{background:rgb(var(--accent-rgb) / .05)}
 .ig-glyph{width:28px;height:28px;margin-left:auto;color:var(--accent);flex:none}
 .ig-bio{color:var(--card-mute);font-size:15px;line-height:1.6}
 .ig-follow{display:block;text-align:center;background:var(--accent);color:var(--on-accent);padding:13px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;transition:background .25s}
-.ig-card:hover .ig-follow{background:var(--accent-2)}
+.ig-follow{text-decoration:none}
+.ig-follow:hover{background:var(--accent-deep)}
+.ig-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.ig-posts li{aspect-ratio:1;overflow:hidden}
+.ig-posts a{display:grid;place-items:center;width:100%;height:100%;position:relative;color:var(--accent);background:rgb(var(--accent-rgb) / .08)}
+.ig-posts li:nth-child(even) a{background:rgb(var(--accent-rgb) / .14)}
+.ig-posts a > .ig-glyph{width:26px;height:26px;margin:0;opacity:.55}
+.ig-posts img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease,opacity .25s}
+.ig-posts a:hover img{transform:scale(1.05);opacity:.9}
+.ig-posts .ig-vid{position:absolute;top:8px;right:8px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 1px 2px rgb(0 0 0 / .5))}
 @media (max-width:920px){.ig-grid{grid-template-columns:minmax(0,1fr)}.ig-card{max-width:440px;margin-right:12px;box-shadow:12px 12px 0 var(--accent)}}
 
 /* ---------- Reveal (content visible at rest; only nudges in) ---------- */

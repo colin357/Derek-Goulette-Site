@@ -32,6 +32,7 @@ concepts/             earlier design explorations (not deployed)
 | --- | --- |
 | Fairway document upload URL | `SITE.uploadUrl` in `site.js` |
 | Form endpoint (CRM webhook) — forms show a "not connected" notice until set | `SITE.formEndpoint` in `site.js` |
+| Instagram preview grid: free feed from behold.so (Derek connects his Instagram once), paste its JSON feed URL — shows placeholder tiles until set | `SITE.instagramFeed` in `site.js` |
 | Final domain (canonical URLs, sitemap, social tags) | `DOMAIN` in `build.py`, then rebuild |
 | Derek's bio details and any stats/reviews | `src/pages/about.html`, `src/pages/index.html` |
 | States licensed in, and any disclosures Fairway requires | `src/layout.html` footer |
