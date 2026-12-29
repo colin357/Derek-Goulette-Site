@@ -12,7 +12,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
 SRC, OUT = ROOT / "src", ROOT / "site"
-DOMAIN = "https://derekgoulette.com"  # update once the domain is confirmed
+DOMAIN = "https://www.derekgoulette.com"  # update once the domain is confirmed
 
 NAV = [
     ("loans.html", "Loans", "loans"),
